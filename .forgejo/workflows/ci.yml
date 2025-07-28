@@ -34,9 +34,15 @@ jobs:
         run: tree-sitter test
       - name: Set up examples
         run: |-
-          echo "Add here some commands to download more examples in the examples/ directory"
+          # git clone https://github.com/elastic/elasticsearch examples/elasticsearch --single-branch --depth=1 --filter=blob:none
+          git clone https://github.com/google/guava examples/guava --single-branch --depth=1 --filter=blob:none
+          git clone https://github.com/ReactiveX/RxJava examples/RxJava --single-branch --depth=1 --filter=blob:none
+          git clone https://github.com/apache/flink examples/flink --single-branch --depth=1 --filter=blob:none
+          git clone https://github.com/apache/logging-log4j2 examples/log4j2 --single-branch --depth=1 --filter=blob:none
+          git clone https://github.com/apache/cassandra examples/cassandra --single-branch --depth=1 --filter=blob:none
       - name: Check that the examples parse
         uses: https://github.com/tree-sitter/parse-action@v3
         with:
-          files: examples/**/*
+          files: examples/**/*.java
+          invalid-files: examples/**/archetype-resources/**/*.java
 
