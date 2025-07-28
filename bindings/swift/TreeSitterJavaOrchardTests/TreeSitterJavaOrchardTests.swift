@@ -1,11 +1,11 @@
 import XCTest
 import SwiftTreeSitter
-import TreeSitterJava
+import TreeSitterJavaOrchard
 
-final class TreeSitterJavaTests: XCTestCase {
+final class TreeSitterJavaOrchardTests: XCTestCase {
     func testCanLoadGrammar() throws {
         let parser = Parser()
-        let language = Language(language: tree_sitter_java())
+        let language = Language(language: tree_sitter_java_orchard())
         XCTAssertNoThrow(try parser.setLanguage(language),
                          "Error loading Java grammar")
     }
