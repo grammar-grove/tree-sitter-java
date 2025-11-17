@@ -1,4 +1,4 @@
-module codeberg.org/grammar-orchard/tree-siter-java-orchard
+module codeberg.org/grammar-orchard/tree-sitter-java-orchard
 
 go 1.22
 
