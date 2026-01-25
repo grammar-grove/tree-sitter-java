@@ -847,10 +847,18 @@ module.exports = grammar({
 
     import_declaration: $ => seq(
       'import',
-      optional('static'),
-      $._name,
-      optional(seq('.', $.asterisk)),
-      ';',
+      choice(
+        seq(
+          'module',
+          $._name
+        ),
+        seq(
+          optional('static'),
+          $._name,
+          optional(seq('.', $.asterisk))
+        )
+      ),
+      ';'
     ),
 
     asterisk: _ => '*',
