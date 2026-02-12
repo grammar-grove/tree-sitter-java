@@ -4,7 +4,7 @@ endif
 
 LANGUAGE_NAME := tree-sitter-java-orchard
 HOMEPAGE_URL := https://codeberg.org/grammar-orchard/tree-sitter-java-orchard
-VERSION := 0.5.2
+VERSION := 0.5.3
 
 # repository
 SRC_DIR := src
