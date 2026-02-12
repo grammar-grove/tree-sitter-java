@@ -87,6 +87,7 @@ module.exports = grammar({
     [$.inferred_parameters, $.primary_expression],
     [$.argument_list, $.record_pattern_body],
     [$.yield_statement, $._reserved_identifier],
+    [$.dimensions],
   ],
 
   word: $ => $.identifier,
@@ -479,9 +480,9 @@ module.exports = grammar({
       seq($.super, $._type),
     ),
 
-    dimensions: $ => prec.right(repeat1(
-      seq(repeat($._annotation), '[', ']'),
-    )),
+    dimensions: $ => repeat1(
+      prec(1, seq(repeat($._annotation), '[', ']')),
+    ),
 
     switch_expression: $ => seq(
       'switch',

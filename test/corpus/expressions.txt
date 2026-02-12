@@ -2033,3 +2033,27 @@ void foo(int @Foo @Bar [] x) {
               (identifier))))
         (identifier)))
     (block)))
+
+================================================================================
+Annotations between a spread parameter's array type and ellipsis
+================================================================================
+
+void foo(int[] @Foo ... x) {
+}
+
+---
+
+(program
+  (method_declaration
+    (void_type)
+    (identifier)
+    (formal_parameters
+      (spread_parameter
+        (array_type
+          (integral_type)
+          (dimensions))
+        (marker_annotation
+          (identifier))
+        (variable_declarator
+          (identifier))))
+    (block)))
