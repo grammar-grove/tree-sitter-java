@@ -1876,6 +1876,34 @@ switch (c) {
         (block)))))
 
 ================================================================================
+switch with multiple patterns
+================================================================================
+
+switch (obj) {
+    case Integer i, Boolean b -> {
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_rule
+        (switch_label
+          (pattern
+            (type_pattern
+              (type_identifier)
+              (identifier)))
+          (pattern
+            (type_pattern
+              (type_identifier)
+              (identifier))))
+        (block)))))
+
+================================================================================
 underscore pattern
 ================================================================================
 

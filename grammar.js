@@ -513,7 +513,7 @@ module.exports = grammar({
     switch_label: $ => choice(
       seq('case',
         choice(
-          $.pattern,
+          commaSep1($.pattern),
           commaSep1($.expression),
         ),
         optional($.guard),
