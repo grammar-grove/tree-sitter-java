@@ -1,6 +1,6 @@
 {
   "name": "tree-sitter-java-orchard",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Java grammar for tree-sitter",
   "repository": "https://codeberg.org/grammar-orchard/tree-sitter-java-orchard",
   "license": "MIT",
