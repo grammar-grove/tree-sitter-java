@@ -275,6 +275,7 @@ text block special
       (expression_statement
         (string_literal
           (multiline_string_fragment)
+          (escape_sequence)
           (multiline_string_fragment)))
       (expression_statement
         (string_literal
@@ -319,6 +320,9 @@ text block escape sequences
       (expression_statement
         (string_literal
           (multiline_string_fragment)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
           (multiline_string_fragment)
           (escape_sequence)
           (multiline_string_fragment)
