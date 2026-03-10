@@ -1002,8 +1002,7 @@ module.exports = grammar({
 
     constructor_body: $ => seq(
       '{',
-      optional($.explicit_constructor_invocation),
-      repeat($.statement),
+      repeat(choice($.explicit_constructor_invocation, $.statement)),
       '}',
     ),
 
