@@ -91,6 +91,8 @@ floating point literals
 1e4d;
 007f;
 00e1;
+0x1p0993;
+0x1p-0993;
 
 ---
 
@@ -119,7 +121,9 @@ floating point literals
   (expression_statement (decimal_floating_point_literal))
   (expression_statement (decimal_floating_point_literal))
   (expression_statement (decimal_floating_point_literal))
-  (expression_statement (decimal_floating_point_literal)))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (hex_floating_point_literal))
+  (expression_statement (hex_floating_point_literal)))
 
 ================
 boolean literals

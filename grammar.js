@@ -155,7 +155,7 @@ module.exports = grammar({
       optional(seq(
         /[pP]/,
         optional(choice('-', '+')),
-        DIGITS,
+        DECIMAL_DIGITS,
         optional(/[fFdD]/),
       )),
     )),
