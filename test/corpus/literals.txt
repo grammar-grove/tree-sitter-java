@@ -80,6 +80,17 @@ floating point literals
 .2e-2;
 0x5.4;
 0x5.4p-10;
+0d;
+0D;
+00d;
+1.0d;
+1.0D;
+1.0f;
+1.0F;
+1e4f;
+1e4d;
+007f;
+00e1;
 
 ---
 
@@ -97,7 +108,18 @@ floating point literals
   (expression_statement (decimal_floating_point_literal))
   (expression_statement (decimal_floating_point_literal))
   (expression_statement (hex_floating_point_literal))
-  (expression_statement (hex_floating_point_literal)))
+  (expression_statement (hex_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (decimal_floating_point_literal)))
 
 ================
 boolean literals
