@@ -930,6 +930,31 @@ public @interface Foo {
             name: (identifier)))))))
 
 ================================================================================
+record declaration inside an annotation type
+================================================================================
+
+@interface Foo {
+    record Config(String a, String b) {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (annotation_type_declaration
+    name: (identifier)
+    body: (annotation_type_body
+      (record_declaration
+        name: (identifier)
+        parameters: (formal_parameters
+          (formal_parameter
+            type: (type_identifier)
+            name: (identifier))
+          (formal_parameter
+            type: (type_identifier)
+            name: (identifier)))
+        body: (class_body)))))
+
+================================================================================
 record declaration
 ================================================================================
 
