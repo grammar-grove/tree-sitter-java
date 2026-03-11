@@ -2143,3 +2143,190 @@ void foo(int[] @Foo ... x) {
         (variable_declarator
           (identifier))))
     (block)))
+
+================================================================================
+Unary expressions
+================================================================================
+
+int a = +x;
+int b = -x;
+int c = ~x;
+boolean d = !x;
+int e = ~~x;
+int f = -+x;
+
+---
+
+(program
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (identifier))))
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (identifier))))
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (identifier))))
+  (local_variable_declaration
+    type: (boolean_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (identifier))))
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (unary_expression
+          operand: (identifier)))))
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (unary_expression
+          operand: (identifier))))))
+
+================================================================================
+Unary and binary expression precedence
+================================================================================
+
+int a = -x + y;
+int b = ~x & y;
+boolean c = !x && !y;
+int d = -(x + y);
+Object e = (int) -x;
+
+---
+
+(program
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (unary_expression
+          operand: (identifier))
+        right: (identifier))))
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (unary_expression
+          operand: (identifier))
+        right: (identifier))))
+  (local_variable_declaration
+    type: (boolean_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (unary_expression
+          operand: (identifier))
+        right: (unary_expression
+          operand: (identifier)))))
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (unary_expression
+        operand: (parenthesized_expression
+          (binary_expression
+            left: (identifier)
+            right: (identifier))))))
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (integral_type)
+        value: (unary_expression
+          operand: (identifier))))))
+
+================================================================================
+Intersection type cast expressions
+================================================================================
+
+Object o1 = (A & B) (C) o;
+Object o2 = (A & B) ~0;
+Object o3 = (A & B) switch (x) { default -> null; };
+Object o4 = (A & B) !x;
+Object o5 = (A & B) + x;
+Object o6 = (A & B) - x;
+
+---
+
+(program
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (type_identifier)
+        type: (type_identifier)
+        value: (cast_expression
+          type: (type_identifier)
+          value: (identifier)))))
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (type_identifier)
+        type: (type_identifier)
+        value: (unary_expression
+          operand: (decimal_integer_literal)))))
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (type_identifier)
+        type: (type_identifier)
+        value: (switch_expression
+          condition: (parenthesized_expression
+            (identifier))
+          body: (switch_block
+            (switch_rule
+              (switch_label)
+              (expression_statement
+                (null_literal))))))))
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (type_identifier)
+        type: (type_identifier)
+        value: (unary_expression
+          operand: (identifier)))))
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (parenthesized_expression
+          (binary_expression
+            left: (identifier)
+            right: (identifier)))
+        right: (identifier))))
+  (local_variable_declaration
+    type: (type_identifier)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (binary_expression
+        left: (parenthesized_expression
+          (binary_expression
+            left: (identifier)
+            right: (identifier)))
+        right: (identifier)))))
