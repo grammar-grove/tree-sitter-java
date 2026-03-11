@@ -192,7 +192,7 @@ module.exports = grammar({
       '"""',
       repeat(choice(
         alias($._multiline_string_fragment, $.multiline_string_fragment),
-        $._escape_sequence,
+        $.escape_sequence,
         $.string_interpolation,
       )),
       '"""',
@@ -213,10 +213,6 @@ module.exports = grammar({
       '}',
     ),
 
-    _escape_sequence: $ => choice(
-      prec(2, token.immediate(seq('\\', /[^bfnrts'\"\\]/))),
-      prec(1, $.escape_sequence),
-    ),
     escape_sequence: _ => token.immediate(seq(
       choice('\\', /\\u+005[cC]/),
       choice(

@@ -257,10 +257,84 @@ string="has a quote with an escaped end quote\"""";
           (multiline_string_fragment))))
 
 ===============
+text block special
+===============
+
+"""
+1+1 equals \
+2 maybe
+""";
+
+"""
+\"""var msg = hello world!\""";
+""";
+
+---
+
+(program
+      (expression_statement
+        (string_literal
+          (multiline_string_fragment)
+          (escape_sequence)
+          (multiline_string_fragment)))
+      (expression_statement
+        (string_literal
+          (multiline_string_fragment)
+          (escape_sequence)
+          (multiline_string_fragment)
+          (multiline_string_fragment)
+          (multiline_string_fragment)
+          (multiline_string_fragment))))
+
+===============
+text block escape sequences
+===============
+
+
+"""
+\n\t\r\f\b\s\\
+\077
+\u0041""";
+"""
+\a\v\?
+\x41
+\u{1F600}""";
+
+---
+
+(program
+      (expression_statement
+        (string_literal
+          (multiline_string_fragment)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (multiline_string_fragment)
+          (escape_sequence)
+          (multiline_string_fragment)
+          (escape_sequence)))
+      (expression_statement
+        (string_literal
+          (multiline_string_fragment)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (multiline_string_fragment)
+          (escape_sequence)
+          (multiline_string_fragment)
+          (escape_sequence))))
+
+===============
 escape sequences
 ===============
 
 "\n\a\b\fhi im a piece of text\t\v and im some more text \\\'\"\?";
+"\r\077\u0041";
+"\s\X\x41\u{1F600}";
 
 ---
 
@@ -275,6 +349,17 @@ escape sequences
           (escape_sequence)
           (escape_sequence)
           (string_fragment)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)))
+      (expression_statement
+        (string_literal
+          (escape_sequence)
+          (escape_sequence)
+          (escape_sequence)))
+      (expression_statement
+        (string_literal
           (escape_sequence)
           (escape_sequence)
           (escape_sequence)
