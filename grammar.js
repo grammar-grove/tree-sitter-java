@@ -527,6 +527,7 @@ module.exports = grammar({
     record_pattern_component: $ => choice(
       $.underscore_pattern,
       seq(
+        optional($.modifiers),
         $._unannotated_type,
         choice($.identifier, $._reserved_identifier),
       ),

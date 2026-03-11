@@ -1274,6 +1274,45 @@ public class Patterns {
             (block)))))))
 
 ================================================================================
+annotated record pattern component
+================================================================================
+
+class T {
+    void m(Object o) {
+        if (o instanceof Foo(@Bar String s)) {}
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      (method_declaration
+        type: (void_type)
+        name: (identifier)
+        parameters: (formal_parameters
+          (formal_parameter
+            type: (type_identifier)
+            name: (identifier)))
+        body: (block
+          (if_statement
+            condition: (parenthesized_expression
+              (instanceof_expression
+                left: (identifier)
+                pattern: (record_pattern
+                  (identifier)
+                  (record_pattern_body
+                    (record_pattern_component
+                      (modifiers
+                        (marker_annotation
+                          name: (identifier)))
+                      (type_identifier)
+                      (identifier))))))
+            consequence: (block)))))))
+
+================================================================================
 Switch statements
 ================================================================================
 
