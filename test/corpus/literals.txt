@@ -5,10 +5,12 @@ decimal integer literals
 123;
 4l;
 50L;
+1__0;
 
 ---
 
 (program
+  (expression_statement (decimal_integer_literal))
   (expression_statement (decimal_integer_literal))
   (expression_statement (decimal_integer_literal))
   (expression_statement (decimal_integer_literal)))
@@ -21,6 +23,7 @@ hex integer literals
 0Xa_bcd_ef0;
 0X8000L;
 0x7e-0x21;
+0xa__b;
 
 ---
 
@@ -28,7 +31,8 @@ hex integer literals
   (expression_statement (hex_integer_literal))
   (expression_statement (hex_integer_literal))
   (expression_statement (hex_integer_literal))
-  (expression_statement (binary_expression (hex_integer_literal) (hex_integer_literal))))
+  (expression_statement (binary_expression (hex_integer_literal) (hex_integer_literal)))
+  (expression_statement (hex_integer_literal)))
 
 ======================
 octal integer literals
@@ -37,10 +41,16 @@ octal integer literals
 0o123;
 0O123;
 0123;
+0_00_00;
+0_7;
+0__7;
 
 ---
 
 (program
+  (expression_statement (octal_integer_literal))
+  (expression_statement (octal_integer_literal))
+  (expression_statement (octal_integer_literal))
   (expression_statement (octal_integer_literal))
   (expression_statement (octal_integer_literal))
   (expression_statement (octal_integer_literal)))
@@ -53,10 +63,12 @@ binary integer literal
 0B001;
 0b10;
 0B1000;
+0b1__0;
 
 ---
 
 (program
+  (expression_statement (binary_integer_literal))
   (expression_statement (binary_integer_literal))
   (expression_statement (binary_integer_literal))
   (expression_statement (binary_integer_literal))
@@ -91,6 +103,8 @@ floating point literals
 1e4d;
 007f;
 00e1;
+0x1p0993;
+0x1p-0993;
 
 ---
 
@@ -119,7 +133,9 @@ floating point literals
   (expression_statement (decimal_floating_point_literal))
   (expression_statement (decimal_floating_point_literal))
   (expression_statement (decimal_floating_point_literal))
-  (expression_statement (decimal_floating_point_literal)))
+  (expression_statement (decimal_floating_point_literal))
+  (expression_statement (hex_floating_point_literal))
+  (expression_statement (hex_floating_point_literal)))
 
 ================
 boolean literals
