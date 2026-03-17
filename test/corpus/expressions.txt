@@ -2330,3 +2330,59 @@ Object o6 = (A & B) - x;
             left: (identifier)
             right: (identifier)))
         right: (identifier)))))
+
+================================================================================
+switch with final type pattern
+================================================================================
+
+switch (obj) {
+    case final String s -> s;
+    default -> "";
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_rule
+        (switch_label
+          (pattern
+            (type_pattern
+              (modifiers
+                (modifier))
+              (type_identifier)
+              (identifier))))
+        (expression_statement
+          (identifier)))
+      (switch_rule
+        (switch_label)
+        (expression_statement
+          (string_literal))))))
+
+================================================================================
+switch with final type pattern colon
+================================================================================
+
+switch (obj) {
+    case final String s: break;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_block_statement_group
+        (switch_label
+          (pattern
+            (type_pattern
+              (modifiers
+                (modifier))
+              (type_identifier)
+              (identifier))))
+        (break_statement)))))
