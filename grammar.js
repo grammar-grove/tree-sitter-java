@@ -73,6 +73,7 @@ module.exports = grammar({
   ],
 
   conflicts: $ => [
+    [$.modifiers],
     [$.modifiers, $.annotated_type, $.receiver_parameter],
     [$.modifiers, $.annotated_type, $.module_declaration, $.package_declaration],
     [$._unannotated_type, $.primary_expression, $.inferred_parameters],
@@ -306,10 +307,10 @@ module.exports = grammar({
     instanceof_expression: $ => prec(PREC.REL, seq(
       field('left', $.expression),
       'instanceof',
-      optional('final'),
+      optional($.modifiers),
       choice(
         seq(
-          field('right', $._type),
+          field('right', $._unannotated_type),
           optional(field('name', choice($.identifier, $._reserved_identifier))),
         ),
         field('pattern', $.record_pattern),
