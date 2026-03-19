@@ -125,6 +125,8 @@ a instanceof List<B>;
 c instanceof C[];
 c instanceof C foo;
 d instanceof final D bar;
+e instanceof @Ann final E baz;
+f instanceof final @Ann E qux;
 
 --------------------------------------------------------------------------------
 
@@ -156,6 +158,26 @@ d instanceof final D bar;
   (expression_statement
     (instanceof_expression
       (identifier)
+      (modifiers
+        (modifier))
+      (type_identifier)
+      (identifier)))
+  (expression_statement
+    (instanceof_expression
+      (identifier)
+      (modifiers
+        (marker_annotation
+          (identifier))
+        (modifier))
+      (type_identifier)
+      (identifier)))
+  (expression_statement
+    (instanceof_expression
+      (identifier)
+      (modifiers
+        (modifier)
+        (marker_annotation
+          (identifier)))
       (type_identifier)
       (identifier))))
 
