@@ -311,6 +311,26 @@ module com.example.foo {
           (identifier))))))
 
 ================================================================================
+provides module directive with multiple providers
+================================================================================
+
+module A {
+    provides B with C, D, E;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (module_declaration
+    name: (identifier)
+    body: (module_body
+      (provides_module_directive
+        provided: (identifier)
+        provider: (identifier)
+        provider: (identifier)
+        provider: (identifier)))))
+
+================================================================================
 single type import declaration
 ================================================================================
 
