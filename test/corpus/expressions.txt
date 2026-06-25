@@ -2521,3 +2521,19 @@ switch (obj) {
               (type_identifier)
               (identifier))))
         (break_statement)))))
+
+================================================================================
+labeled statement with contextual keyword
+================================================================================
+
+record: if (true) {}
+
+--------------------------------------------------------------------------------
+
+(program
+  (labeled_statement
+    (identifier)
+    (if_statement
+      (parenthesized_expression
+        (true))
+      (block))))
