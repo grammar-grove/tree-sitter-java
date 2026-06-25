@@ -518,7 +518,16 @@ module.exports = grammar({
       seq('case',
         choice(
           commaSep1($.pattern),
-          commaSep1($.expression),
+          commaSep1(
+            choice(
+              $.binary_expression,
+              $.instanceof_expression,
+              $.ternary_expression,
+              $.primary_expression,
+              $.unary_expression,
+              $.cast_expression,
+            ),
+          ),
         ),
         optional($.guard),
       ),
@@ -543,7 +552,20 @@ module.exports = grammar({
 
     underscore_pattern: _ => '_',
 
-    guard: $ => seq('when', $.expression),
+    guard: $ => seq(
+      'when',
+      choice(
+        $.assignment_expression,
+        $.binary_expression,
+        $.instanceof_expression,
+        $.ternary_expression,
+        $.update_expression,
+        $.primary_expression,
+        $.unary_expression,
+        $.cast_expression,
+        $.switch_expression,
+      ),
+    ),
 
     // Statements
 

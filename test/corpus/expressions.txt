@@ -1065,6 +1065,119 @@ class Test {
                         (identifier)))))))))))))
 
 ================================================================================
+switch rule with lambda result
+================================================================================
+
+void main() {
+  Function<Integer, Integer> f = switch (a) {
+    case 1 -> b -> b + 1;
+    case C -> c -> c + 2;
+    default -> d -> d + 3;
+  };
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (method_declaration
+    (void_type)
+    (identifier)
+    (formal_parameters)
+    (block
+      (local_variable_declaration
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)
+            (type_identifier)))
+        (variable_declarator
+          (identifier)
+          (switch_expression
+            (parenthesized_expression
+              (identifier))
+            (switch_block
+              (switch_rule
+                (switch_label
+                  (decimal_integer_literal))
+                (expression_statement
+                  (lambda_expression
+                    (identifier)
+                    (binary_expression
+                      (identifier)
+                      (decimal_integer_literal)))))
+              (switch_rule
+                (switch_label
+                  (identifier))
+                (expression_statement
+                  (lambda_expression
+                    (identifier)
+                    (binary_expression
+                      (identifier)
+                      (decimal_integer_literal)))))
+              (switch_rule
+                (switch_label)
+                (expression_statement
+                  (lambda_expression
+                    (identifier)
+                    (binary_expression
+                      (identifier)
+                      (decimal_integer_literal))))))))))))
+
+================================================================================
+switch rule with guard and lambda result
+================================================================================
+
+void main() {
+  Function<Integer, Integer> f = switch (a) {
+    case Boolean b when b -> c -> c + 1;
+    default -> d -> d + 2;
+  };
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (method_declaration
+    (void_type)
+    (identifier)
+    (formal_parameters)
+    (block
+      (local_variable_declaration
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)
+            (type_identifier)))
+        (variable_declarator
+          (identifier)
+          (switch_expression
+            (parenthesized_expression
+              (identifier))
+            (switch_block
+              (switch_rule
+                (switch_label
+                  (pattern
+                    (type_pattern
+                      (type_identifier)
+                      (identifier)))
+                  (guard
+                    (identifier)))
+                (expression_statement
+                  (lambda_expression
+                    (identifier)
+                    (binary_expression
+                      (identifier)
+                      (decimal_integer_literal)))))
+              (switch_rule
+                (switch_label)
+                (expression_statement
+                  (lambda_expression
+                    (identifier)
+                    (binary_expression
+                      (identifier)
+                      (decimal_integer_literal))))))))))))
+
+================================================================================
 switch expressions added
 ================================================================================
 
