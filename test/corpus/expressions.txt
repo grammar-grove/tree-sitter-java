@@ -13,6 +13,36 @@ x = 3;
       (decimal_integer_literal))))
 
 ================================================================================
+parenthesized expression as assignment target
+================================================================================
+
+(a) = 1;
+(a) += 1;
+(a) = (b) = 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      left: (parenthesized_expression
+        (identifier))
+      right: (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      left: (parenthesized_expression
+        (identifier))
+      right: (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      left: (parenthesized_expression
+        (identifier))
+      right: (assignment_expression
+        left: (parenthesized_expression
+          (identifier))
+        right: (decimal_integer_literal)))))
+
+================================================================================
 standalone binary expression
 ================================================================================
 
