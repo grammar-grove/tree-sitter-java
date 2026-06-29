@@ -1082,7 +1082,8 @@ export default grammar({
 
     annotation_type_declaration: $ => seq(
       optional($.modifiers),
-      '@interface',
+      '@',
+      'interface',
       field('name', $.identifier),
       field('body', $.annotation_type_body),
     ),

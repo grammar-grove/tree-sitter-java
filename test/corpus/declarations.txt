@@ -559,6 +559,24 @@ interface with annotation type declaration
     (annotation_type_body)))
 
 ================================================================================
+annotation type declaration with whitespace after at-sign
+================================================================================
+
+@ interface Foo {
+  int value();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (annotation_type_declaration
+    name: (identifier)
+    body: (annotation_type_body
+      (annotation_type_element_declaration
+        type: (integral_type)
+        name: (identifier)))))
+
+================================================================================
 method declaration
 ================================================================================
 
