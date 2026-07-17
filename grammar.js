@@ -44,7 +44,7 @@ const PREC = {
 
 /* eslint-enable no-multi-spaces */
 
-module.exports = grammar({
+export default grammar({
   name: 'java_orchard',
 
   extras: $ => [
