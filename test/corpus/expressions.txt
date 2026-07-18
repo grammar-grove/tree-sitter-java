@@ -2389,6 +2389,59 @@ Object e = (int) -x;
           operand: (identifier))))))
 
 ================================================================================
+Update and cast expression precedence
+================================================================================
+
+int a = (int) x++;
+int b = (int) (x)--;
+int c = (int) ++obj.field;
+int d = (int) --obj.method()[index];
+
+--------------------------------------------------------------------------------
+
+(program
+  (local_variable_declaration
+    (integral_type)
+    (variable_declarator
+      (identifier)
+      (cast_expression
+        (integral_type)
+        (update_expression
+          (identifier)))))
+  (local_variable_declaration
+    (integral_type)
+    (variable_declarator
+      (identifier)
+      (cast_expression
+        (integral_type)
+        (update_expression
+          (parenthesized_expression
+            (identifier))))))
+  (local_variable_declaration
+    (integral_type)
+    (variable_declarator
+      (identifier)
+      (cast_expression
+        (integral_type)
+        (update_expression
+          (field_access
+            (identifier)
+            (identifier))))))
+  (local_variable_declaration
+    (integral_type)
+    (variable_declarator
+      (identifier)
+      (cast_expression
+        (integral_type)
+        (update_expression
+          (array_access
+            (method_invocation
+              (identifier)
+              (identifier)
+              (argument_list))
+            (identifier)))))))
+
+================================================================================
 Intersection type cast expressions
 ================================================================================
 

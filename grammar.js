@@ -242,7 +242,7 @@ export default grammar({
       $.switch_expression,
     ),
 
-    cast_expression: $ => prec(PREC.CAST, choice(
+    cast_expression: $ => prec.right(PREC.CAST, choice(
       seq(
         '(',
         field('type', $._type),
@@ -352,12 +352,12 @@ export default grammar({
       field('operand', $.expression),
     )),
 
-    update_expression: $ => prec.left(PREC.UNARY, choice(
+    update_expression: $ => prec.right(PREC.UNARY, choice(
       // Post (in|de)crement is evaluated before pre (in|de)crement
-      seq($.expression, '++'),
-      seq($.expression, '--'),
-      seq('++', $.expression),
-      seq('--', $.expression),
+      seq($.primary_expression, '++'),
+      seq($.primary_expression, '--'),
+      seq('++', $.primary_expression),
+      seq('--', $.primary_expression),
     )),
 
     primary_expression: $ => choice(
