@@ -1080,13 +1080,14 @@ export default grammar({
       field('body', $.class_body),
     ),
 
-    annotation_type_declaration: $ => seq(
+    // disambiguate vs compact constructor w/ marker-annotation "interface"
+    annotation_type_declaration: $ => prec.dynamic(1, seq(
       optional($.modifiers),
       '@',
       'interface',
       field('name', $.identifier),
       field('body', $.annotation_type_body),
-    ),
+    )),
 
     annotation_type_body: $ => seq(
       '{',

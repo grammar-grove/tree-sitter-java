@@ -1376,3 +1376,29 @@ public class A {
                     (type_identifier))))
               (argument_list
                 (null_literal)))))))))
+
+================================================================================
+multiple Annotation type declarations
+================================================================================
+
+class A {
+  public @interface B {}
+  public @interface C {}
+}
+
+---
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (annotation_type_declaration
+        (modifiers
+          (visibility))
+        (identifier)
+        (annotation_type_body))
+      (annotation_type_declaration
+        (modifiers
+          (visibility))
+        (identifier)
+        (annotation_type_body)))))
