@@ -1,10 +1,20 @@
 ================================================================================
-local variable
+local variables
 ================================================================================
 
 class A {
   public int b() {
-    int c = 5;
+    int String = 1;
+    int i3 = 2;
+    int αρετη = 3;
+    int MAX_VALUE = 4;
+    int isLetterOrDigit = 5;
+    int _ = 6;
+    int $ = 7;
+    int Ⅳ = 8;
+    int v1€ = 9;
+    int foo‿bar = 10;
+    int é = 11;
   }
 }
 
@@ -21,6 +31,56 @@ class A {
         name: (identifier)
         parameters: (formal_parameters)
         body: (block
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (underscore_pattern)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
+              value: (decimal_integer_literal)))
           (local_variable_declaration
             type: (integral_type)
             declarator: (variable_declarator
