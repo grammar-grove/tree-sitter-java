@@ -14,7 +14,7 @@
     }
   ],
   "metadata": {
-    "version": "0.5.15",
+    "version": "0.5.16",
     "license": "MIT",
     "description": "Java grammar for tree-sitter",
     "authors": [
