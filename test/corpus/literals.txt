@@ -545,3 +545,28 @@ String.class;
 (program
   (expression_statement
     (class_literal (type_identifier))))
+
+==============
+null character
+==============
+
+"foo bar";
+"""
+foo bar""";
+"""
+" 
+""";
+
+--------------
+
+(program
+  (expression_statement
+    (string_literal
+      (string_fragment)))
+  (expression_statement
+    (string_literal
+      (multiline_string_fragment)))
+  (expression_statement
+    (string_literal
+      (multiline_string_fragment)
+      (multiline_string_fragment))))
