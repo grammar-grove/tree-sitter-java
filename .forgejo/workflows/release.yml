@@ -1,6 +1,6 @@
 on:
   push:
-    tags: '*'
+    tags: "*"
 
 jobs:
   release:
@@ -53,7 +53,7 @@ jobs:
           tag: "${{ github.ref_name }}"
           sha: "${{ github.sha }}"
           release-dir: ./release_artifacts
-          release-notes: ${{ env.RELEASE_NOTES }} 
+          release-notes: ${{ env.RELEASE_NOTES }}
           override: true
 
       # Crates.io publishing
@@ -90,9 +90,7 @@ jobs:
       # NPM publishing
 
       - name: Install emscripten
-        run: |
-          apt-get update
-          apt-get install -y emscripten
+        uses: https://github.com/emscripten-core/setup-emsdk@v15
       - name: Publish on npm
         run: |
           echo "//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}" > ~/.npmrc
@@ -100,4 +98,3 @@ jobs:
           npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_API_TOKEN }}
-

@@ -41,4 +41,7 @@ jobs:
         uses: https://github.com/tree-sitter/parse-action@v3
         with:
           files: examples/**/*
-
+      - name: Install emscripten
+        uses: https://github.com/emscripten-core/setup-emsdk@v15
+      - name: Compile the grammar to WebAssembly
+        run: tree-sitter build --wasm
