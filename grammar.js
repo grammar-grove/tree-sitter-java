@@ -203,10 +203,14 @@ export default grammar({
     // We give names to the token() constructs containing a regexp
     // so as to obtain a node in the CST.
 
-    string_fragment: _ => token.immediate(prec(1, /[[\x00-\uFFFF]--["\\]]+/v)),
+    string_fragment: _ => token.immediate(prec(1,
+      choice(/[[\x00-\uFFFF]--["\\]]+/v, /[\u{10000}-\u{10FFFF}]+/u)
+    )),
     _multiline_string_fragment: _ => choice(
       /[[\x00-\uFFFF]--["\\]]+/v,
+      /[\u{10000}-\u{10FFFF}]+/u,
       /"([[\x00-\uFFFF]--["\\]]|\\")*/v,
+      /"([\u{10000}-\u{10FFFF}]|\\")*/u,
     ),
 
     string_interpolation: $ => seq(

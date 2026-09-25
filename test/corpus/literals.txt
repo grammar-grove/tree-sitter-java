@@ -570,3 +570,22 @@ foo bar""";
     (string_literal
       (multiline_string_fragment)
       (multiline_string_fragment))))
+
+======
+emojis
+======
+
+"😀";
+"""
+🔥""";
+
+------
+
+(program
+  (expression_statement
+    (string_literal
+      (string_fragment)))
+  (expression_statement
+    (string_literal
+      (multiline_string_fragment)
+      (multiline_string_fragment))))
