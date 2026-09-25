@@ -5,9 +5,4 @@ on:
 jobs:
   release_grammar:
     uses: grammar-orchard/.profile/.forgejo/workflows/release.yml@main
-    with:
-      codeberg_write_token: "${{ secrets.CODEBERG_WRITE_TOKEN }}"
-      crates_io_api_token: "${{ secrets.CRATES_IO_API_TOKEN }}"
-      pypi_api_token: "${{ secrets.PYPI_API_TOKEN }}"
-      npm_api_token: "${{ secrets.NPM_API_TOKEN }}"
-      debug_input: "abcdefghij"
+    secrets: inherit
