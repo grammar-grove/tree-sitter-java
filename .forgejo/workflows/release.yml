@@ -10,3 +10,4 @@ jobs:
       crates_io_api_token: "${{ secrets.CRATES_IO_API_TOKEN }}"
       pypi_api_token: "${{ secrets.PYPI_API_TOKEN }}"
       npm_api_token: "${{ secrets.NPM_API_TOKEN }}"
+      debug_input: "abcdefghij"
