@@ -89,6 +89,7 @@ export default grammar({
     [$.argument_list, $.record_pattern_body],
     [$.yield_statement, $._reserved_identifier],
     [$.dimensions],
+    [$.instanceof_expression],
   ],
 
   word: $ => $.identifier,
@@ -1334,6 +1335,7 @@ export default grammar({
           'record',
           'with',
           'sealed',
+          'when',
         ),
         $.identifier,
       )),

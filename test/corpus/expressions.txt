@@ -2127,6 +2127,37 @@ switch (obj) {
         (block)))))
 
 ================================================================================
+switch with contextual keyword pattern
+===============================================================================
+
+switch (obj) {
+  case Integer when when when >= 0 -> when.toString();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_rule
+        (switch_label
+          (pattern
+            (type_pattern
+              (type_identifier)
+              (identifier)))
+          (guard
+            (binary_expression
+              (identifier)
+              (decimal_integer_literal))))
+        (expression_statement
+          (method_invocation
+            (identifier)
+            (identifier)
+            (argument_list)))))))
+
+================================================================================
 underscore pattern
 ================================================================================
 
