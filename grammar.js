@@ -1345,7 +1345,7 @@ export default grammar({
     super: _ => 'super',
 
     // https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-IdentifierChars
-    identifier: _ => /[\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}][\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\p{Cf}]*/u,
+    identifier: _ => /[\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}\u2E2F][\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\u2E2F\p{Cf}\u0000-\u0008\u000E-\u001B\u007F-\u009F]*/u,
 
     line_comment: _ => token(prec(PREC.COMMENT, seq('//', /[^\n]*/))),
 

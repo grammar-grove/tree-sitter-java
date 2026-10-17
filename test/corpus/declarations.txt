@@ -15,6 +15,7 @@ class A {
     int v1€ = 9;
     int foo‿bar = 10;
     int é = 11;
+    int aⸯ = 12;
   }
 }
 
@@ -60,6 +61,11 @@ class A {
             type: (integral_type)
             declarator: (variable_declarator
               name: (underscore_pattern)
+              value: (decimal_integer_literal)))
+          (local_variable_declaration
+            type: (integral_type)
+            declarator: (variable_declarator
+              name: (identifier)
               value: (decimal_integer_literal)))
           (local_variable_declaration
             type: (integral_type)
