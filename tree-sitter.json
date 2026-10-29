@@ -33,7 +33,8 @@
     ],
     "links": {
       "repository": "https://codeberg.org/grammar-orchard/tree-sitter-java-orchard",
-      "upstream": "https://github.com/tree-sitter/tree-sitter-java"
+      "upstream": "https://github.com/tree-sitter/tree-sitter-java",
+      "github_mirror": "https://github.com/grammar-orchard/tree-sitter-java-orchard"
     }
   },
   "bindings": {
