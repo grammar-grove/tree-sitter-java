@@ -12,6 +12,12 @@
 const DIGITS = token(choice('0', seq(/[1-9]/, optional(seq(optional(/_+/), sep1(/[0-9]+/, /_+/))))));
 const DECIMAL_DIGITS = token(sep1(/[0-9]+/, /_+/));
 const HEX_DIGITS = token(sep1(/[A-Fa-f0-9]+/, /_+/));
+const ESCAPE_SEQUENCE = seq(
+  choice('\\', '\\u005c'),
+  /[bstnfr"'\\]|\r\n?|\n|[0-3][0-7]{2}|[0-7]{1,2}|u+[0-9a-fA-F]{4}/
+);
+const STRING_CHARACTER = choice(/[[\x00-\uFFFF]--["\\\r\n]]+/v, /[\u{10000}-\u{10FFFF}]+/u, ESCAPE_SEQUENCE);
+const TEXT_BLOCK_CHARACTER = seq(optional(/"{1,2}/), choice(STRING_CHARACTER, /[\r\n]/));
 
 /* eslint-disable no-multi-spaces */
 
@@ -182,53 +188,22 @@ export default grammar({
     )),
 
     string_literal: $ => choice($._string_literal, $._multiline_string_literal),
-    _string_literal: $ => seq(
-      '"',
-      repeat(choice(
-        $.string_fragment,
-        $.escape_sequence,
-        $.string_interpolation,
-      )),
-      '"',
+    _string_literal: $ => choice(
+      token(seq('"', repeat(STRING_CHARACTER), '"')),
+      seq(
+        token(seq('"', repeat(STRING_CHARACTER), '\\{')),
+        sep1($.expression, token(seq('}', repeat(STRING_CHARACTER), '\\{'))),
+        token(seq('}', repeat(STRING_CHARACTER), '"')),
+      ),
     ),
-    _multiline_string_literal: $ => seq(
-      '"""',
-      repeat(choice(
-        alias($._multiline_string_fragment, $.multiline_string_fragment),
-        $.escape_sequence,
-        $.string_interpolation,
-      )),
-      '"""',
+    _multiline_string_literal: $ => choice(
+      token(seq(/"""[ \t\f]*(?:\n|\r\n?)/, repeat(TEXT_BLOCK_CHARACTER), '"""')),
+      seq(
+        token(seq(/"""[ \t\f]*(?:\n|\r\n?)/, repeat(TEXT_BLOCK_CHARACTER), '\\{')),
+        sep1($.expression, token(seq('}', repeat(TEXT_BLOCK_CHARACTER), '\\{'))),
+        token(seq('}', repeat(TEXT_BLOCK_CHARACTER), '"""')),
+      ),
     ),
-    // Workaround to https://github.com/tree-sitter/tree-sitter/issues/1156
-    // We give names to the token() constructs containing a regexp
-    // so as to obtain a node in the CST.
-
-    string_fragment: _ => token.immediate(prec(1,
-      choice(/[[\x00-\uFFFF]--["\\]]+/v, /[\u{10000}-\u{10FFFF}]+/u)
-    )),
-    _multiline_string_fragment: _ => choice(
-      /[[\x00-\uFFFF]--["\\]]+/v,
-      /[\u{10000}-\u{10FFFF}]+/u,
-      /"([[\x00-\uFFFF]--["\\]]|\\")*/v,
-      /"([\u{10000}-\u{10FFFF}]|\\")*/u,
-    ),
-
-    string_interpolation: $ => seq(
-      '\\{',
-      $.expression,
-      '}',
-    ),
-
-    escape_sequence: _ => token.immediate(seq(
-      choice('\\', /\\u+005[cC]/),
-      choice(
-        /[^xu0-7]/,
-        /[0-7]{1,3}/,
-        /x[0-9a-fA-F]{2}/,
-        /u+[0-9a-fA-F]{4}/,
-        /u\{[0-9a-fA-F]+\}/,
-      ))),
 
     null_literal: _ => 'null',
 

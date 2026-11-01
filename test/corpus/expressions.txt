@@ -394,8 +394,7 @@ for (j.init(i); j.check(); j.update()) {
           name: (identifier)
           arguments: (argument_list
             (binary_expression
-              left: (string_literal
-                (string_fragment))
+              left: (string_literal)
               right: (identifier)))))))
   (for_statement
     init: (method_invocation
@@ -495,8 +494,7 @@ class WhileDemo {
                   name: (identifier)
                   arguments: (argument_list
                     (binary_expression
-                      left: (string_literal
-                        (string_fragment))
+                      left: (string_literal)
                       right: (identifier)))))
               (expression_statement
                 (update_expression
@@ -521,8 +519,7 @@ try (FileInputStream input = new FileInputStream("file.txt")) {
         value: (object_creation_expression
           type: (type_identifier)
           arguments: (argument_list
-            (string_literal
-              (string_fragment))))))
+            (string_literal)))))
     body: (block
       (local_variable_declaration
         type: (integral_type)
@@ -581,15 +578,13 @@ class Duck {
         (annotation_argument_list
           (element_value_pair
             (identifier)
-            (string_literal
-              (string_fragment)))))
+            (string_literal))))
       (annotation
         (identifier)
         (annotation_argument_list
           (element_value_pair
             (identifier)
-            (string_literal
-              (string_fragment)))
+            (string_literal))
           (element_value_pair
             (identifier)
             (true)))))
@@ -651,8 +646,7 @@ class Quack {
       (annotation
         (identifier)
         (annotation_argument_list
-          (string_literal
-            (string_fragment)))))
+          (string_literal))))
     (identifier)
     (class_body)))
 
@@ -775,8 +769,7 @@ public class SwitchDemo {
                 (expression_statement
                   (assignment_expression
                     left: (identifier)
-                    right: (string_literal
-                      (string_fragment))))
+                    right: (string_literal)))
                 (break_statement))
               (switch_block_statement_group
                 (switch_label
@@ -784,8 +777,7 @@ public class SwitchDemo {
                 (expression_statement
                   (assignment_expression
                     left: (identifier)
-                    right: (string_literal
-                      (string_fragment))))
+                    right: (string_literal)))
                 (break_statement))
               (switch_block_statement_group
                 (switch_label
@@ -793,16 +785,14 @@ public class SwitchDemo {
                 (expression_statement
                   (assignment_expression
                     left: (identifier)
-                    right: (string_literal
-                      (string_fragment))))
+                    right: (string_literal)))
                 (break_statement))
               (switch_block_statement_group
                 (switch_label)
                 (expression_statement
                   (assignment_expression
                     left: (identifier)
-                    right: (string_literal
-                      (string_fragment))))
+                    right: (string_literal)))
                 (break_statement))))
           (expression_statement
             (method_invocation
@@ -960,8 +950,7 @@ class Test {
                           field: (identifier))
                         name: (identifier)
                         arguments: (argument_list
-                          (string_literal
-                            (string_fragment)))))
+                          (string_literal))))
                     (yield_statement
                       (decimal_integer_literal))))))))))))
 
@@ -1931,49 +1920,31 @@ compPass("""
   (expression_statement
     (template_expression
       (identifier)
-      (string_literal
-        (string_fragment))))
+      (string_literal)))
   (expression_statement
     (template_expression
       (identifier)
       (string_literal
-        (string_fragment)
-        (string_interpolation
-          (binary_expression
-            (identifier)
-            (identifier))))))
-  (expression_statement
-    (template_expression
-      (identifier)
-      (string_literal
-        (string_fragment)
-        (string_interpolation
-          (method_invocation
-            (identifier)
-            (argument_list
-              (identifier))))
-        (string_fragment)
-        (string_interpolation
-          (field_access
-            (identifier)
-            (identifier)))
-        (string_fragment)
-        (string_interpolation
+        (binary_expression
+          (identifier)
           (identifier)))))
+  (expression_statement
+    (template_expression
+      (identifier)
+      (string_literal
+        (method_invocation
+          (identifier)
+          (argument_list
+            (identifier)))
+        (field_access
+          (identifier)
+          (identifier))
+        (identifier))))
   (expression_statement
     (method_invocation
       (identifier)
       (argument_list
-        (string_literal
-          (multiline_string_fragment)
-          (escape_sequence)
-          (multiline_string_fragment)
-          (multiline_string_fragment)
-          (escape_sequence)
-          (multiline_string_fragment)
-          (escape_sequence)
-          (multiline_string_fragment)
-          (multiline_string_fragment))))))
+        (string_literal)))))
 
 ================================================================================
 switch with qualified enum constant
@@ -2038,10 +2009,8 @@ switch (c) {
               (method_invocation
                 (identifier)
                 (argument_list
-                  (string_literal
-                    (string_fragment))))
-              (string_literal
-                (string_fragment)))))
+                  (string_literal)))
+              (string_literal))))
         (block)))))
 
 ================================================================================
