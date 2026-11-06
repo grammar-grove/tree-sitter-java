@@ -1349,7 +1349,7 @@ export default grammar({
     // https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-IdentifierChars
     identifier: _ => /[\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}\u2E2F][\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\u2E2F\p{Cf}\u0000-\u0008\u000E-\u001B\u007F-\u009F]*/u,
 
-    line_comment: _ => token(prec(PREC.COMMENT, seq('//', /[^\n]*/))),
+    line_comment: _ => token(prec(PREC.COMMENT, seq('//', /[^\r\n]*/))),
 
     // http://stackoverflow.com/questions/13014947/regex-to-match-a-c-style-multiline-comment/36328890#36328890
     block_comment: _ => token(prec(PREC.COMMENT,
