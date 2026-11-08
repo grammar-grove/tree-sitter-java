@@ -74,7 +74,7 @@ export default grammar({
 
   conflicts: $ => [
     [$.modifiers],
-    [$.modifiers, $.annotated_type, $.receiver_parameter],
+    [$.modifiers, $.annotated_type, $.receiver_parameter, $.cast_expression],
     [$.modifiers, $.annotated_type, $.module_declaration, $.package_declaration],
     [$._unannotated_type, $.primary_expression, $.inferred_parameters],
     [$._unannotated_type, $.primary_expression],
@@ -250,9 +250,21 @@ export default grammar({
     cast_expression: $ => prec.right(PREC.CAST, choice(
       seq(
         '(',
-        field('type', $._type),
+        field('type', choice(
+          $._primitive_type,
+          alias(
+            seq(repeat1($._annotation), $._primitive_type),
+            $.annotated_type
+          ),
+        )),
         ')',
-        field('value', $.expression),
+        field('value', choice(
+          $.primary_expression,
+          $.update_expression,
+          $.unary_expression,
+          $.cast_expression,
+          $.switch_expression,
+        )),
       ),
       seq(
         '(',
@@ -260,6 +272,7 @@ export default grammar({
         ')',
         field('value', choice(
           $.primary_expression,
+          alias($._postfix_expression, $.update_expression),
           alias($._unary_complement_expression, $.unary_expression),
           $.cast_expression,
           $.switch_expression,
@@ -360,11 +373,12 @@ export default grammar({
 
     update_expression: $ => prec.right(PREC.UNARY, choice(
       // Post (in|de)crement is evaluated before pre (in|de)crement
-      seq($.primary_expression, '++'),
-      seq($.primary_expression, '--'),
+      $._postfix_expression,
       seq('++', $.primary_expression),
       seq('--', $.primary_expression),
     )),
+
+    _postfix_expression: $ => seq($.primary_expression, choice('++', '--')),
 
     primary_expression: $ => choice(
       $._literal,
@@ -1201,12 +1215,16 @@ export default grammar({
 
     _simple_type: $ => choice(
       $.void_type,
-      $.integral_type,
-      $.floating_point_type,
-      $.boolean_type,
+      $._primitive_type,
       alias($.identifier, $.type_identifier),
       $.scoped_type_identifier,
       $.generic_type,
+    ),
+
+    _primitive_type: $ => choice(
+      $.integral_type,
+      $.floating_point_type,
+      $.boolean_type,
     ),
 
     annotated_type: $ => seq(
