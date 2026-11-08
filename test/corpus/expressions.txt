@@ -1320,6 +1320,37 @@ class Test {
               (identifier))))))))
 
 ================================================================================
+switch case null, default label
+================================================================================
+
+switch (a) {
+  case null, default: {}
+}
+switch (b) {
+  case null, default -> {}
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_block_statement_group
+        (switch_label
+          (null_literal))
+        (block))))
+  (switch_expression
+    (parenthesized_expression
+      (identifier))
+    (switch_block
+      (switch_rule
+        (switch_label
+          (null_literal))
+        (block)))))
+
+================================================================================
 Pattern matching
 ================================================================================
 

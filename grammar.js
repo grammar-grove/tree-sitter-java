@@ -546,6 +546,7 @@ export default grammar({
               $.primary_expression,
               $.unary_expression,
               $.cast_expression,
+              'default',
             ),
           ),
         ),
