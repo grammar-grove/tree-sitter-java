@@ -1925,21 +1925,27 @@ compPass("""
     (template_expression
       (identifier)
       (string_literal
+        (string_template_begin)
         (binary_expression
           (identifier)
-          (identifier)))))
+          (identifier))
+        (string_template_end))))
   (expression_statement
     (template_expression
       (identifier)
       (string_literal
+        (string_template_begin)
         (method_invocation
           (identifier)
           (argument_list
             (identifier)))
+        (string_template_mid)
         (field_access
           (identifier)
           (identifier))
-        (identifier))))
+        (string_template_mid)
+        (identifier)
+        (string_template_end))))
   (expression_statement
     (method_invocation
       (identifier)

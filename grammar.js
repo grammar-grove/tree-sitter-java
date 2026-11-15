@@ -187,23 +187,35 @@ export default grammar({
       '\'',
     )),
 
-    string_literal: $ => choice($._string_literal, $._multiline_string_literal),
+    string_literal: $ => choice($._string_literal, $._text_block_literal),
+
     _string_literal: $ => choice(
       token(seq('"', repeat(STRING_CHARACTER), '"')),
       seq(
-        token(seq('"', repeat(STRING_CHARACTER), '\\{')),
-        sep1($.expression, token(seq('}', repeat(STRING_CHARACTER), '\\{'))),
-        token(seq('}', repeat(STRING_CHARACTER), '"')),
+        $.string_template_begin,
+        sep1($.expression, $.string_template_mid),
+        $.string_template_end,
       ),
     ),
-    _multiline_string_literal: $ => choice(
+
+    string_template_begin: _ => token(seq('"', repeat(STRING_CHARACTER), '\\{')),
+    string_template_mid: _ => token(seq('}', repeat(STRING_CHARACTER), '\\{')),
+    string_template_end: _ => token(seq('}', repeat(STRING_CHARACTER), '"')),
+
+    _text_block_literal: $ => choice(
       token(seq(/"""[ \t\f]*(?:\n|\r\n?)/, repeat(TEXT_BLOCK_CHARACTER), '"""')),
       seq(
-        token(seq(/"""[ \t\f]*(?:\n|\r\n?)/, repeat(TEXT_BLOCK_CHARACTER), '\\{')),
-        sep1($.expression, token(seq('}', repeat(TEXT_BLOCK_CHARACTER), '\\{'))),
-        token(seq('}', repeat(TEXT_BLOCK_CHARACTER), '"""')),
+        $.text_block_template_begin,
+        sep1($.expression, $.text_block_template_mid),
+        $.text_block_template_end,
       ),
     ),
+
+    text_block_template_begin: _ => token(
+      seq(/"""[ \t\f]*(?:\n|\r\n?)/, repeat(TEXT_BLOCK_CHARACTER), '\\{')
+    ),
+    text_block_template_mid: _ => token(seq('}', repeat(TEXT_BLOCK_CHARACTER), '\\{')),
+    text_block_template_end: _ => token(seq('}', repeat(TEXT_BLOCK_CHARACTER), '"""')),
 
     null_literal: _ => 'null',
 
