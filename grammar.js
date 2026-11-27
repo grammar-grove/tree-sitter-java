@@ -84,8 +84,7 @@ export default grammar({
     [$.modifiers, $.annotated_type, $.module_declaration, $.package_declaration],
     [$._unannotated_type, $.primary_expression, $.inferred_parameters],
     [$._unannotated_type, $.primary_expression],
-    [$._unannotated_type, $.primary_expression, $.scoped_type_identifier],
-    [$._unannotated_type, $.scoped_type_identifier],
+    [$.primary_expression, $.class_literal, $.scoped_type_identifier],
     [$._unannotated_type, $.generic_type],
     [$.generic_type, $.primary_expression],
     [$.expression, $.statement],
@@ -403,7 +402,9 @@ export default grammar({
 
     parenthesized_expression: $ => seq('(', $.expression, ')'),
 
-    class_literal: $ => prec.dynamic(PREC.CLASS_LITERAL, seq($._unannotated_type, '.', 'class')),
+    // `_simple_type` is inlined, so the name before `.class` is shifted like a scoped type's.
+    // Reducing it to `_unannotated_type` forks the parse at every `identifier .` in an expression.
+    class_literal: $ => prec.dynamic(PREC.CLASS_LITERAL, seq(choice($._simple_type, $.array_type), '.', 'class')),
 
     object_creation_expression: $ => choice(
       $._unqualified_object_creation_expression,
