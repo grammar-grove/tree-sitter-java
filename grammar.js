@@ -468,7 +468,13 @@ export default grammar({
     argument_list: $ => seq('(', commaSep($.expression), ')'),
 
     method_reference: $ => seq(
-      choice($._type, $.primary_expression, $.super),
+      choice(
+        $._type,
+        $.primary_expression,
+        // `I.super` also reads as a scoped type whose last name is `super`
+        prec.dynamic(1, seq($.primary_expression, '.', $.super)),
+        $.super,
+      ),
       '::',
       optional($.type_arguments),
       choice('new', $.identifier),

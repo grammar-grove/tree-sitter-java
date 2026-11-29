@@ -1782,6 +1782,9 @@ foo.bar::method;
 String[]::new;
 Foo<T>::apply;
 super::something;
+I.super::m;
+a.b.I.super::m;
+I.super::<T>m;
 
 --------------------------------------------------------------------------------
 
@@ -1813,6 +1816,27 @@ super::something;
   (expression_statement
     (method_reference
       (super)
+      (identifier)))
+  (expression_statement
+    (method_reference
+      (identifier)
+      (super)
+      (identifier)))
+  (expression_statement
+    (method_reference
+      (field_access
+        (field_access
+          (identifier)
+          (identifier))
+        (identifier))
+      (super)
+      (identifier)))
+  (expression_statement
+    (method_reference
+      (identifier)
+      (super)
+      (type_arguments
+        (type_identifier))
       (identifier))))
 
 ================================================================================
