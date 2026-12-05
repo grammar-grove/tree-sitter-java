@@ -1819,25 +1819,82 @@ I.super::<T>m;
       (identifier)))
   (expression_statement
     (method_reference
-      (identifier)
+      (type_identifier)
       (super)
       (identifier)))
   (expression_statement
     (method_reference
-      (field_access
-        (field_access
-          (identifier)
-          (identifier))
-        (identifier))
+      (scoped_type_identifier
+        (scoped_type_identifier
+          (type_identifier)
+          (type_identifier))
+        (type_identifier))
       (super)
       (identifier)))
   (expression_statement
     (method_reference
-      (identifier)
+      (type_identifier)
       (super)
       (type_arguments
         (type_identifier))
       (identifier))))
+
+================================================================================
+A type before super in a call and a field access
+================================================================================
+
+I.super.m();
+a.b.I.super.m();
+I.super.<T>m();
+x = I.super.f;
+super.m();
+x = super.f;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (method_invocation
+      object: (type_identifier)
+      (super)
+      name: (identifier)
+      arguments: (argument_list)))
+  (expression_statement
+    (method_invocation
+      object: (scoped_type_identifier
+        (scoped_type_identifier
+          (type_identifier)
+          (type_identifier))
+        (type_identifier))
+      (super)
+      name: (identifier)
+      arguments: (argument_list)))
+  (expression_statement
+    (method_invocation
+      object: (type_identifier)
+      (super)
+      type_arguments: (type_arguments
+        (type_identifier))
+      name: (identifier)
+      arguments: (argument_list)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (field_access
+        object: (type_identifier)
+        (super)
+        field: (identifier))))
+  (expression_statement
+    (method_invocation
+      object: (super)
+      name: (identifier)
+      arguments: (argument_list)))
+  (expression_statement
+    (assignment_expression
+      left: (identifier)
+      right: (field_access
+        object: (super)
+        field: (identifier)))))
 
 ================================================================================
 Non-ascii identifiers
