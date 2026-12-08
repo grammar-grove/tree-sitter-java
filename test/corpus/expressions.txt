@@ -1835,6 +1835,46 @@ $cibleVisée2 = 2;
       (decimal_integer_literal))))
 
 ================================================================================
+Identifiers with unicode escapes
+================================================================================
+
+\u0061lpha = 1;
+be\u0074a = 2;
+\uuu0067amma = 3;
+x\u0032 = 4;
+\u00e9t\u00E9 = 5;
+\u0053tring \u0024s = s;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (decimal_integer_literal)))
+  (local_variable_declaration
+    (type_identifier)
+    (variable_declarator
+      (identifier)
+      (identifier))))
+
+================================================================================
 Local variable declaration with scoped type identifiers
 ================================================================================
 
