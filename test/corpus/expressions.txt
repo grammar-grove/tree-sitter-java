@@ -2816,3 +2816,49 @@ record: if (true) {}
       (parenthesized_expression
         (true))
       (block))))
+
+================================================================================
+Cast to annotated primitive type
+================================================================================
+
+int a = (@NonNull int) b;
+double c = (@A @B(1) double) d;
+boolean e = (@A boolean) f;
+
+--------------------------------------------------------------------------------
+
+(program
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (annotated_type
+          (marker_annotation
+            name: (identifier))
+          (integral_type))
+        value: (identifier))))
+  (local_variable_declaration
+    type: (floating_point_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (annotated_type
+          (marker_annotation
+            name: (identifier))
+          (annotation
+            name: (identifier)
+            arguments: (annotation_argument_list
+              (decimal_integer_literal)))
+          (floating_point_type))
+        value: (identifier))))
+  (local_variable_declaration
+    type: (boolean_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (cast_expression
+        type: (annotated_type
+          (marker_annotation
+            name: (identifier))
+          (boolean_type))
+        value: (identifier)))))

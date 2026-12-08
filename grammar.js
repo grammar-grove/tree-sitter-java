@@ -80,7 +80,8 @@ export default grammar({
 
   conflicts: $ => [
     [$.modifiers],
-    [$.modifiers, $.annotated_type, $.receiver_parameter, $.cast_expression],
+    [$.modifiers, $.annotated_type, $._annotated_primitive_type, $.receiver_parameter],
+    [$._unannotated_type, $._annotated_primitive_type],
     [$.modifiers, $.annotated_type, $.module_declaration, $.package_declaration],
     [$._unannotated_type, $.primary_expression, $.inferred_parameters],
     [$._unannotated_type, $.primary_expression],
@@ -239,10 +240,7 @@ export default grammar({
         '(',
         field('type', choice(
           $._primitive_type,
-          alias(
-            seq(repeat1($._annotation), $._primitive_type),
-            $.annotated_type
-          ),
+          alias($._annotated_primitive_type, $.annotated_type),
         )),
         ')',
         field('value', choice(
@@ -1218,6 +1216,11 @@ export default grammar({
     annotated_type: $ => seq(
       repeat1($._annotation),
       $._unannotated_type,
+    ),
+
+    _annotated_primitive_type: $ => seq(
+      repeat1($._annotation),
+      $._primitive_type,
     ),
 
     scoped_type_identifier: $ => seq(
