@@ -1221,22 +1221,22 @@ export default grammar({
     ),
 
     scoped_type_identifier: $ => seq(
-      choice(
+      field('scope', choice(
         alias($.identifier, $.type_identifier),
         $.scoped_type_identifier,
         $.generic_type,
-      ),
+      )),
       '.',
       repeat($._annotation),
-      alias($.identifier, $.type_identifier),
+      field('name', alias($.identifier, $.type_identifier)),
     ),
 
     generic_type: $ => prec.dynamic(PREC.GENERIC, seq(
-      choice(
+      field('name', choice(
         alias($.identifier, $.type_identifier),
         $.scoped_type_identifier,
-      ),
-      $.type_arguments,
+      )),
+      field('type_arguments', $.type_arguments),
     )),
 
     array_type: $ => seq(
