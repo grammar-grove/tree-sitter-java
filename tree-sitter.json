@@ -7,9 +7,7 @@
       "title": "Java",
       "scope": "source.java",
       "path": ".",
-      "file-types": [
-        "java"
-      ],
+      "file-types": ["java"],
       "highlights": "queries/highlights.scm",
       "tags": "queries/tags.scm",
       "injection-regex": "^java$"
