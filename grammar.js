@@ -84,7 +84,8 @@ export default grammar({
     [$.modifiers, $.annotated_type, $.module_declaration, $.package_declaration],
     [$._unannotated_type, $.primary_expression, $.inferred_parameters],
     [$._unannotated_type, $.primary_expression],
-    [$._unannotated_type, $.primary_expression, $.scoped_type_identifier],
+    [$._unannotated_type, $.primary_expression, $.scoped_type_identifier, $._super_qualifier],
+    [$._unannotated_type, $.scoped_type_identifier, $._super_qualifier],
     [$._unannotated_type, $.scoped_type_identifier],
     [$._unannotated_type, $.generic_type],
     [$.generic_type, $.primary_expression],
@@ -426,11 +427,10 @@ export default grammar({
     )),
 
     field_access: $ => seq(
-      field('object', choice($.primary_expression, $.super)),
-      optional(seq(
-        '.',
-        $.super,
-      )),
+      choice(
+        field('object', choice($.primary_expression, $.super)),
+        $._qualified_super,
+      ),
       '.',
       field('field', choice($.identifier, $._reserved_identifier, $.this)),
     ),
@@ -452,12 +452,11 @@ export default grammar({
       choice(
         field('name', choice($.identifier, $._reserved_identifier)),
         seq(
-          field('object', choice($.primary_expression, $.super)),
+          choice(
+            field('object', choice($.primary_expression, $.super)),
+            $._qualified_super,
+          ),
           '.',
-          optional(seq(
-            $.super,
-            '.',
-          )),
           field('type_arguments', optional($.type_arguments)),
           field('name', choice($.identifier, $._reserved_identifier)),
         ),
@@ -467,8 +466,23 @@ export default grammar({
 
     argument_list: $ => seq('(', commaSep($.expression), ')'),
 
+    // JLS 15.11.2, 15.12.1 and 15.13 take only a type name before `.super`.
+    _super_qualifier: $ => choice(
+      alias($.identifier, $.type_identifier),
+      $.scoped_type_identifier,
+    ),
+
+    // `I.super` also reads as a field access whose field is named `super`.
+    _qualified_super: $ => prec.dynamic(1, seq(field('object', $._super_qualifier), '.', $.super)),
+
     method_reference: $ => seq(
-      choice($._type, $.primary_expression, $.super),
+      choice(
+        $._type,
+        $.primary_expression,
+        // `I.super` also reads as a scoped type whose last name is `super`
+        prec.dynamic(1, seq($._super_qualifier, '.', $.super)),
+        $.super,
+      ),
       '::',
       optional($.type_arguments),
       choice('new', $.identifier),
