@@ -1867,20 +1867,8 @@
                     {
                       "type": "ALIAS",
                       "content": {
-                        "type": "SEQ",
-                        "members": [
-                          {
-                            "type": "REPEAT1",
-                            "content": {
-                              "type": "SYMBOL",
-                              "name": "_annotation"
-                            }
-                          },
-                          {
-                            "type": "SYMBOL",
-                            "name": "_primitive_type"
-                          }
-                        ]
+                        "type": "SYMBOL",
+                        "name": "_annotated_primitive_type"
                       },
                       "named": true,
                       "value": "annotated_type"
@@ -7771,6 +7759,22 @@
         }
       ]
     },
+    "_annotated_primitive_type": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "REPEAT1",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_annotation"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_primitive_type"
+        }
+      ]
+    },
     "scoped_type_identifier": {
       "type": "SEQ",
       "members": [
@@ -8598,8 +8602,12 @@
     [
       "modifiers",
       "annotated_type",
-      "receiver_parameter",
-      "cast_expression"
+      "_annotated_primitive_type",
+      "receiver_parameter"
+    ],
+    [
+      "_unannotated_type",
+      "_annotated_primitive_type"
     ],
     [
       "modifiers",
