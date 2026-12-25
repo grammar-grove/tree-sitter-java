@@ -67,3 +67,41 @@ class Beyonce {
           (local_variable_declaration
             (floating_point_type)
             (variable_declarator (identifier))))))))
+
+=====================
+qualified and generic type names
+=====================
+
+class A {
+  Outer<String>.@B Inner a;
+  java.util.List<String> b;
+}
+
+---
+
+(program
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      (field_declaration
+        type: (scoped_type_identifier
+          scope: (generic_type
+            name: (type_identifier)
+            type_arguments: (type_arguments
+              (type_identifier)))
+          (marker_annotation
+            name: (identifier))
+          name: (type_identifier))
+        declarator: (variable_declarator
+          name: (identifier)))
+      (field_declaration
+        type: (generic_type
+          name: (scoped_type_identifier
+            scope: (scoped_type_identifier
+              scope: (type_identifier)
+              name: (type_identifier))
+            name: (type_identifier))
+          type_arguments: (type_arguments
+            (type_identifier)))
+        declarator: (variable_declarator
+          name: (identifier))))))
