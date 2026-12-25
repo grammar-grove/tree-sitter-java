@@ -19,6 +19,9 @@ const ESCAPE_SEQUENCE = seq(
 const STRING_CHARACTER = choice(/[[\x00-\uFFFF]--["\\\r\n]]+/v, /[\u{10000}-\u{10FFFF}]+/u, ESCAPE_SEQUENCE);
 const TEXT_BLOCK_CHARACTER = seq(optional(/"{1,2}/), choice(STRING_CHARACTER, /[\r\n]/));
 
+// Contextual keywords that the grammar also accepts as identifiers and type names.
+const CONTEXTUAL_KEYWORDS = ['open', 'module', 'record', 'with', 'sealed', 'when', 'yield'];
+
 /* eslint-disable no-multi-spaces */
 
 const PREC = {
@@ -94,6 +97,12 @@ export default grammar({
     [$.inferred_parameters, $.primary_expression],
     [$.argument_list, $.record_pattern_body],
     [$.yield_statement, $._reserved_identifier],
+    [$._reserved_identifier, $._reserved_type_identifier],
+    [$.yield_statement, $._reserved_type_identifier],
+    [$.module_declaration, $._reserved_type_identifier],
+    [$._modifier, $._reserved_identifier, $._reserved_type_identifier],
+    [$._modifier, $._reserved_type_identifier],
+    [$.record_declaration, $._reserved_type_identifier],
     [$.dimensions],
     [$.instanceof_expression],
   ],
@@ -717,6 +726,7 @@ export default grammar({
         field('value', $.expression),
       ),
       $.identifier,
+      $._reserved_identifier,
       $.field_access,
     ),
 
@@ -964,7 +974,7 @@ export default grammar({
       'static',
       'final',
       'strictfp',
-      'default',
+      prec(-1, 'default'),
       'synchronized',
       'native',
       'transient',
@@ -1046,7 +1056,7 @@ export default grammar({
 
     _constructor_declarator: $ => seq(
       field('type_parameters', optional($.type_parameters)),
-      field('name', $.identifier),
+      field('name', choice($.identifier, $._reserved_identifier)),
       field('parameters', $.formal_parameters),
     ),
 
@@ -1220,6 +1230,7 @@ export default grammar({
       $.void_type,
       $._primitive_type,
       alias($.identifier, $.type_identifier),
+      $._reserved_type_identifier,
       $.scoped_type_identifier,
       $.generic_type,
     ),
@@ -1238,6 +1249,7 @@ export default grammar({
     scoped_type_identifier: $ => seq(
       choice(
         alias($.identifier, $.type_identifier),
+        $._reserved_type_identifier,
         $.scoped_type_identifier,
         $.generic_type,
       ),
@@ -1249,6 +1261,7 @@ export default grammar({
     generic_type: $ => prec.dynamic(PREC.GENERIC, seq(
       choice(
         alias($.identifier, $.type_identifier),
+        $._reserved_type_identifier,
         $.scoped_type_identifier,
       ),
       $.type_arguments,
@@ -1348,19 +1361,14 @@ export default grammar({
       field('body', $.block),
     ),
 
-    _reserved_identifier: $ => choice(
-      prec(-3, alias(
-        choice(
-          'open',
-          'module',
-          'record',
-          'with',
-          'sealed',
-          'when',
-        ),
-        $.identifier,
-      )),
-      alias('yield', $.identifier),
+    _reserved_identifier: $ => alias(
+      choice(...CONTEXTUAL_KEYWORDS),
+      $.identifier,
+    ),
+
+    _reserved_type_identifier: $ => alias(
+      choice(...CONTEXTUAL_KEYWORDS),
+      $.type_identifier,
     ),
 
     this: _ => 'this',

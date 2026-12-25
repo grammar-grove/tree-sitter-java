@@ -1344,6 +1344,420 @@ public class Keywords {
                 (decimal_integer_literal)))))))))
 
 ================================================================================
+record as a type name
+================================================================================
+
+class record {
+  record(int i) {}
+}
+
+class C {
+  static record r = new record(0);
+  record<String> g;
+  record.Inner n;
+
+  void m(Object o, List<record> rs) {
+    record[] a = new record[3];
+    record x = (record) o;
+    boolean b = o instanceof record;
+    for (record i : rs) {}
+    try (record i = x) {}
+    Function<record, Object> f = (record p) -> p;
+    IntFunction<record[]> g = record[]::new;
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (constructor_declaration
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (constructor_body))))
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_declaration
+        (modifiers
+          (modifier))
+        (type_identifier)
+        (variable_declarator
+          (identifier)
+          (object_creation_expression
+            (type_identifier)
+            (argument_list
+              (decimal_integer_literal)))))
+      (field_declaration
+        (generic_type
+          (type_identifier)
+          (type_arguments
+            (type_identifier)))
+        (variable_declarator
+          (identifier)))
+      (field_declaration
+        (scoped_type_identifier
+          (type_identifier)
+          (type_identifier))
+        (variable_declarator
+          (identifier)))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (type_identifier)
+            (identifier))
+          (formal_parameter
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (type_identifier)))
+            (identifier)))
+        (block
+          (local_variable_declaration
+            (array_type
+              (type_identifier)
+              (dimensions))
+            (variable_declarator
+              (identifier)
+              (array_creation_expression
+                (type_identifier)
+                (dimensions_expr
+                  (decimal_integer_literal)))))
+          (local_variable_declaration
+            (type_identifier)
+            (variable_declarator
+              (identifier)
+              (cast_expression
+                (type_identifier)
+                (identifier))))
+          (local_variable_declaration
+            (boolean_type)
+            (variable_declarator
+              (identifier)
+              (instanceof_expression
+                (identifier)
+                (type_identifier))))
+          (enhanced_for_statement
+            (type_identifier)
+            (identifier)
+            (identifier)
+            (block))
+          (try_with_resources_statement
+            (resource_specification
+              (resource
+                (type_identifier)
+                (identifier)
+                (identifier)))
+            (block))
+          (local_variable_declaration
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (type_identifier)
+                (type_identifier)))
+            (variable_declarator
+              (identifier)
+              (lambda_expression
+                (formal_parameters
+                  (formal_parameter
+                    (type_identifier)
+                    (identifier)))
+                (identifier))))
+          (local_variable_declaration
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (array_type
+                  (type_identifier)
+                  (dimensions))))
+            (variable_declarator
+              (identifier)
+              (method_reference
+                (array_type
+                  (type_identifier)
+                  (dimensions))))))))))
+
+================================================================================
+contextual keywords as type names
+================================================================================
+
+class C {
+  sealed s;
+  sealed n() {}
+
+  void m(sealed p, final sealed q) {
+    module m = null;
+    open[] o;
+    with.Inner w;
+    when<String> c;
+    yield[] y;
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_declaration
+        (type_identifier)
+        (variable_declarator
+          (identifier)))
+      (method_declaration
+        (type_identifier)
+        (identifier)
+        (formal_parameters)
+        (block))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (type_identifier)
+            (identifier))
+          (formal_parameter
+            (modifiers
+              (modifier))
+            (type_identifier)
+            (identifier)))
+        (block
+          (local_variable_declaration
+            (type_identifier)
+            (variable_declarator
+              (identifier)
+              (null_literal)))
+          (local_variable_declaration
+            (array_type
+              (type_identifier)
+              (dimensions))
+            (variable_declarator
+              (identifier)))
+          (local_variable_declaration
+            (scoped_type_identifier
+              (type_identifier)
+              (type_identifier))
+            (variable_declarator
+              (identifier)))
+          (local_variable_declaration
+            (generic_type
+              (type_identifier)
+              (type_arguments
+                (type_identifier)))
+            (variable_declarator
+              (identifier)))
+          (local_variable_declaration
+            (array_type
+              (type_identifier)
+              (dimensions))
+            (variable_declarator
+              (identifier))))))))
+
+================================================================================
+module directive keywords, permits and non-sealed as identifiers
+================================================================================
+
+class C {
+  permits p;
+
+  void m(requires r, exports e) {
+    int opens = 0, to = 1, uses = 2, provides = 3, transitive = 4, non = 5, sealed = 6;
+    opens.foo(to, uses);
+    transitive = provides + non-sealed;
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_declaration
+        (type_identifier)
+        (variable_declarator
+          (identifier)))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (type_identifier)
+            (identifier))
+          (formal_parameter
+            (type_identifier)
+            (identifier)))
+        (block
+          (local_variable_declaration
+            (integral_type)
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal))
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal))
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal))
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal))
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal))
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal))
+            (variable_declarator
+              (identifier)
+              (decimal_integer_literal)))
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (identifier)
+              (argument_list
+                (identifier)
+                (identifier))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (identifier))
+                (identifier)))))))))
+
+================================================================================
+record as an identifier
+================================================================================
+
+class C {
+  Record record;
+
+  void record() {}
+
+  void m(int record) {
+    record = record + 1;
+    record.foo();
+    this.record();
+    record();
+    try (record) {}
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (field_declaration
+        (type_identifier)
+        (variable_declarator
+          (identifier)))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters)
+        (block))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameter
+            (integral_type)
+            (identifier)))
+        (block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (binary_expression
+                (identifier)
+                (decimal_integer_literal))))
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (identifier)
+              (argument_list)))
+          (expression_statement
+            (method_invocation
+              (this)
+              (identifier)
+              (argument_list)))
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (argument_list)))
+          (try_with_resources_statement
+            (resource_specification
+              (resource
+                (identifier)))
+            (block)))))))
+
+================================================================================
+record declarations next to record identifiers
+================================================================================
+
+class C {
+  record R<T>(T t) {}
+
+  record m() {}
+
+  void m() {
+    record L(int record) {}
+    record(new L(1));
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (record_declaration
+        (identifier)
+        (type_parameters
+          (type_parameter
+            (type_identifier)))
+        (formal_parameters
+          (formal_parameter
+            (type_identifier)
+            (identifier)))
+        (class_body))
+      (record_declaration
+        (identifier)
+        (formal_parameters)
+        (class_body))
+      (method_declaration
+        (void_type)
+        (identifier)
+        (formal_parameters)
+        (block
+          (record_declaration
+            (identifier)
+            (formal_parameters
+              (formal_parameter
+                (integral_type)
+                (identifier)))
+            (class_body))
+          (expression_statement
+            (method_invocation
+              (identifier)
+              (argument_list
+                (object_creation_expression
+                  (type_identifier)
+                  (argument_list
+                    (decimal_integer_literal)))))))))))
+
+================================================================================
 Annontations
 ================================================================================
 
