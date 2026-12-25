@@ -35,3 +35,16 @@ comments and literals
 (program
   (expression_statement (decimal_integer_literal))
   (line_comment))
+
+==================
+Block comments with runs of asterisks
+==================
+
+/**/ /***/ /* a * / **/
+
+---
+
+(program
+  (block_comment)
+  (block_comment)
+  (block_comment))

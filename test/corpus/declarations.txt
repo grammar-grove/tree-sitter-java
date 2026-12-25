@@ -1877,3 +1877,43 @@ class A {
           (visibility))
         (identifier)
         (annotation_type_body)))))
+
+==================
+Annotated receiver parameter without a qualifier
+==================
+
+class A {
+  void f(@B A this) {}
+}
+
+---
+
+(program
+  (class_declaration
+    name: (identifier)
+    body: (class_body
+      (method_declaration
+        type: (void_type)
+        name: (identifier)
+        parameters: (formal_parameters
+          (receiver_parameter
+            (marker_annotation
+              name: (identifier))
+            (type_identifier)
+            (this)))
+        body: (block)))))
+
+==================
+Unicode escapes in identifiers
+==================
+
+int \u0061bc = a\uuuu0062;
+
+---
+
+(program
+  (local_variable_declaration
+    type: (integral_type)
+    declarator: (variable_declarator
+      name: (identifier)
+      value: (identifier))))

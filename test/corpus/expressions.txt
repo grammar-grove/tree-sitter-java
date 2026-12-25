@@ -1862,10 +1862,10 @@ x = super.f;
   (expression_statement
     (method_invocation
       object: (scoped_type_identifier
-        (scoped_type_identifier
-          (type_identifier)
-          (type_identifier))
-        (type_identifier))
+        scope: (scoped_type_identifier
+          scope: (type_identifier)
+          name: (type_identifier))
+        name: (type_identifier))
       (super)
       name: (identifier)
       arguments: (argument_list)))

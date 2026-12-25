@@ -1323,12 +1323,12 @@ export default grammar({
       $._variable_declarator_id,
     ),
 
-    receiver_parameter: $ => seq(
+    receiver_parameter: $ => prec.dynamic(1, seq(
       repeat($._annotation),
       $._unannotated_type,
       repeat(seq($.identifier, '.')),
       $.this,
-    ),
+    )),
 
     spread_parameter: $ => seq(
       field('modifiers', optional($.modifiers)),
@@ -1376,18 +1376,19 @@ export default grammar({
     super: _ => 'super',
 
     // https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-IdentifierChars
-    identifier: _ => /[\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}\u2E2F][\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\u2E2F\p{Cf}\u0000-\u0008\u000E-\u001B\u007F-\u009F]*/u,
+    // JLS 3.3: any character of an identifier may be written as a Unicode escape.
+    identifier: _ => token(seq(
+      choice(/[\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}\u2E2F]/u, /\\u+[0-9a-fA-F]{4}/),
+      repeat(choice(
+        /[\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\u2E2F\p{Cf}\u0000-\u0008\u000E-\u001B\u007F-\u009F]/u,
+        /\\u+[0-9a-fA-F]{4}/,
+      )),
+    )),
 
     line_comment: _ => token(prec(PREC.COMMENT, seq('//', /[^\r\n]*/))),
 
-    // http://stackoverflow.com/questions/13014947/regex-to-match-a-c-style-multiline-comment/36328890#36328890
-    block_comment: _ => token(prec(PREC.COMMENT,
-      seq(
-        '/*',
-        /[^*]*\*+([^/*][^*]*\*+)*/,
-        '/',
-      ),
-    )),
+    // JLS 3.7 TraditionalComment: the body ends at the first `*` run that is followed by `/`.
+    block_comment: _ => token(prec(PREC.COMMENT, seq('/*', repeat(choice(/[^*]/, /\*+[^*/]/)), /\*+\//))),
   },
 });
 
