@@ -1106,19 +1106,12 @@ export default grammar({
     super: (_) => "super",
 
     // https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-IdentifierChars
-    // JLS 3.3: any character of an identifier may be written as a Unicode escape.
+    // https://docs.oracle.com/javase/specs/jls/se8/html/jls-3.html#jls-3.3
+    // A unicode escape may write a character of an identifier: one that writes
+    // an ASCII letter, '$', '_' or a character past ASCII may start it, and one
+    // that writes an ASCII digit may also continue it.
     identifier: (_) =>
-      token(
-        seq(
-          choice(/[\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}\u2E2F]/u, /\\u+[0-9a-fA-F]{4}/),
-          repeat(
-            choice(
-              /[\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\u2E2F\p{Cf}\u0000-\u0008\u000E-\u001B\u007F-\u009F]/u,
-              /\\u+[0-9a-fA-F]{4}/,
-            ),
-          ),
-        ),
-      ),
+      /([\p{ID_Start}\p{Nl}\p{Sc}\p{Pc}\u2E2F]|\\u+(00(24|4[1-9a-fA-F]|5[0-9aAfF]|6[1-9a-fA-F]|7[0-9aA]|[89a-fA-F][0-9a-fA-F])|0[1-9a-fA-F][0-9a-fA-F]{2}|[1-9a-fA-F][0-9a-fA-F]{3}))([\p{ID_Continue}\p{Nl}\p{Sc}\p{Pc}\u2E2F\p{Cf}\u0000-\u0008\u000E-\u001B\u007F-\u009F]|\\u+(00(24|3[0-9]|4[1-9a-fA-F]|5[0-9aAfF]|6[1-9a-fA-F]|7[0-9aA]|[89a-fA-F][0-9a-fA-F])|0[1-9a-fA-F][0-9a-fA-F]{2}|[1-9a-fA-F][0-9a-fA-F]{3}))*/u,
 
     line_comment: (_) => token(prec(PREC.COMMENT, seq("//", /[^\r\n]*/))),
 

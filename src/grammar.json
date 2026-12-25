@@ -8486,43 +8486,9 @@
       "value": "super"
     },
     "identifier": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "[\\p{ID_Start}\\p{Nl}\\p{Sc}\\p{Pc}\\u2E2F]",
-                "flags": "u"
-              },
-              {
-                "type": "PATTERN",
-                "value": "\\\\u+[0-9a-fA-F]{4}"
-              }
-            ]
-          },
-          {
-            "type": "REPEAT",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "PATTERN",
-                  "value": "[\\p{ID_Continue}\\p{Nl}\\p{Sc}\\p{Pc}\\u2E2F\\p{Cf}\\u0000-\\u0008\\u000E-\\u001B\\u007F-\\u009F]",
-                  "flags": "u"
-                },
-                {
-                  "type": "PATTERN",
-                  "value": "\\\\u+[0-9a-fA-F]{4}"
-                }
-              ]
-            }
-          }
-        ]
-      }
+      "type": "PATTERN",
+      "value": "([\\p{ID_Start}\\p{Nl}\\p{Sc}\\p{Pc}\\u2E2F]|\\\\u+(00(24|4[1-9a-fA-F]|5[0-9aAfF]|6[1-9a-fA-F]|7[0-9aA]|[89a-fA-F][0-9a-fA-F])|0[1-9a-fA-F][0-9a-fA-F]{2}|[1-9a-fA-F][0-9a-fA-F]{3}))([\\p{ID_Continue}\\p{Nl}\\p{Sc}\\p{Pc}\\u2E2F\\p{Cf}\\u0000-\\u0008\\u000E-\\u001B\\u007F-\\u009F]|\\\\u+(00(24|3[0-9]|4[1-9a-fA-F]|5[0-9aAfF]|6[1-9a-fA-F]|7[0-9aA]|[89a-fA-F][0-9a-fA-F])|0[1-9a-fA-F][0-9a-fA-F]{2}|[1-9a-fA-F][0-9a-fA-F]{3}))*",
+      "flags": "u"
     },
     "line_comment": {
       "type": "TOKEN",
