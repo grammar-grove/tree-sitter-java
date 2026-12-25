@@ -11,6 +11,13 @@ Forked from the [grammar-orchard](https://codeberg.org/grammar-orchard) fork of
 [tree-sitter/tree-sitter-java](https://github.com/tree-sitter/tree-sitter-java). Upstream changes are merged in by hand; the
 [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
+## Limitations
+
+- Java turns `\uXXXX` escapes into characters before it reads tokens. The grammar accepts them inside string and
+  character literals and identifiers only, so an escaped keyword, quote, comment or line break is not parsed.
+- Preview syntax that is not yet part of the language, such as `value class` (JEP 401), is not parsed.
+- A long run of unclosed generics (thousands of `a<`) takes seconds: tree-sitter keeps both readings of each `<` open.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
