@@ -105,3 +105,26 @@ class A {
             (type_identifier)))
         declarator: (variable_declarator
           name: (identifier))))))
+
+================================================================================
+Multi-dimensional arrays are one array type
+================================================================================
+
+int[][] a;
+String[][][] b;
+
+--------------------------------------------------------------------------------
+
+(program
+  (local_variable_declaration
+    (array_type
+      (integral_type)
+      (dimensions))
+    (variable_declarator
+      (identifier)))
+  (local_variable_declaration
+    (array_type
+      (type_identifier)
+      (dimensions))
+    (variable_declarator
+      (identifier))))

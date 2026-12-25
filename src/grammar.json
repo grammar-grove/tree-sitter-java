@@ -7878,25 +7878,29 @@
       }
     },
     "array_type": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "element",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_unannotated_type"
+      "type": "PREC_DYNAMIC",
+      "value": -1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "element",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_unannotated_type"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "dimensions",
+            "content": {
+              "type": "SYMBOL",
+              "name": "dimensions"
+            }
           }
-        },
-        {
-          "type": "FIELD",
-          "name": "dimensions",
-          "content": {
-            "type": "SYMBOL",
-            "name": "dimensions"
-          }
-        }
-      ]
+        ]
+      }
     },
     "integral_type": {
       "type": "CHOICE",

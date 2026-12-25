@@ -143879,8 +143879,8 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [2432] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_floating_point_type, 1, 0, 0),
   [2434] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_integral_type, 1, 0, 0),
   [2436] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_integral_type, 1, 0, 0),
-  [2438] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_array_type, 2, 0, 10),
-  [2440] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_array_type, 2, 0, 10),
+  [2438] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_array_type, 2, -1, 10),
+  [2440] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_array_type, 2, -1, 10),
   [2442] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_static_initializer, 2, 0, 0),
   [2444] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_static_initializer, 2, 0, 0),
   [2446] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_compact_constructor_declaration, 3, 0, 23),
@@ -145336,7 +145336,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_java(void) {
     .metadata = {
       .major_version = 0,
       .minor_version = 1,
-      .patch_version = 1,
+      .patch_version = 2,
     },
   };
   return &language;

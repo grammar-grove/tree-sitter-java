@@ -1038,7 +1038,8 @@ export default grammar({
         ),
       ),
 
-    array_type: ($) => seq(field("element", $._unannotated_type), field("dimensions", $.dimensions)),
+    // `int[][]` could also nest one array type in another; prefer the single node with both dimensions.
+    array_type: ($) => prec.dynamic(-1, seq(field("element", $._unannotated_type), field("dimensions", $.dimensions))),
 
     integral_type: (_) => choice("byte", "short", "int", "long", "char"),
 
