@@ -54,7 +54,7 @@ const PREC = {
 /* eslint-enable no-multi-spaces */
 
 export default grammar({
-  name: 'java_orchard',
+  name: 'java',
 
   extras: $ => [
     $.line_comment,
