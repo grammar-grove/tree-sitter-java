@@ -7,7 +7,7 @@ A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Java, ma
 
 ## Origin
 
-Forked from [grammar-orchard/tree-sitter-java-orchard](https://codeberg.org/grammar-orchard/tree-sitter-java-orchard), itself derived from
+Forked from the [grammar-orchard](https://codeberg.org/grammar-orchard) fork of
 [tree-sitter/tree-sitter-java](https://github.com/tree-sitter/tree-sitter-java). Upstream changes are merged in by hand; the
 [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
