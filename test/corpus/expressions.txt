@@ -2897,3 +2897,60 @@ record: if (true) {}
       (parenthesized_expression
         (true))
       (block))))
+
+================================================================================
+Class literals
+================================================================================
+
+c = String.class;
+c = java.lang.String.class;
+c = int.class;
+c = void.class;
+c = String[].class;
+foo(a.b, a.b.class);
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (type_identifier))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (scoped_type_identifier
+          (scoped_type_identifier
+            (type_identifier)
+            (type_identifier))
+          (type_identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (integral_type))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (void_type))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (class_literal
+        (array_type
+          (type_identifier)
+          (dimensions)))))
+  (expression_statement
+    (method_invocation
+      (identifier)
+      (argument_list
+        (field_access
+          (identifier)
+          (identifier))
+        (class_literal
+          (scoped_type_identifier
+            (type_identifier)
+            (type_identifier)))))))
